@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopSwipe Ultimate</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #050510;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* BACKGROUND */
+
+        body::before {
+            content: '';
+            position: fixed;
+            width: 700px;
+            height: 700px;
+            background: #ff008844;
+            filter: blur(180px);
+            top: -200px;
+            right: -200px;
+            z-index: -1;
+            animation: moveGlow 8s infinite alternate;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: #6f00ff33;
+            filter: blur(180px);
+            bottom: -200px;
+            left: -200px;
+            z-index: -1;
+            animation: moveGlow2 8s infinite alternate;
+        }
+
+        @keyframes moveGlow {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            100% {
+                transform: translate(-80px, 80px);
+            }
+        }
+
+        @keyframes moveGlow2 {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            100% {
+                transform: translate(80px, -80px);
+            }
+        }
+
+        /* LAYOUT */
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 260px;
+            background: #0a0a14;
+            border-right: 1px solid rgba(255, 255, 255, .06);
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            backdrop-filter: blur(20px);
+            animation: slideLeft 1s ease;
+        }
+
+        .logo h1 {
+            font-size: 40px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #ff2d87;
+        }
+
+        .logo p {
+            opacity: .7;
+            margin-top: 8px;
+        }
+
+        .menu {
+            margin-top: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: white;
+            padding: 15px;
+            border-radius: 16px;
+            transition: .3s;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu a::before {
+            content: '';
+            position: absolute;
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #ff2d8730, #ff2d8700);
+            left: 0;
+            top: 0;
+            transition: .4s;
+        }
+
+        .menu a:hover::before {
+            width: 100%;
+        }
+
+        .menu a:hover {
+            transform: translateX(6px);
+            background: #141421;
+        }
+
+        /* SIDE CARD */
+
+        .side-card {
+            margin-top: 30px;
+            background: #12121c;
+            padding: 22px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, .06);
+            animation: popup .8s ease;
+        }
+
+        .side-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .side-card p {
+            opacity: .7;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .side-btn {
+            margin-top: 18px;
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 16px;
+            background: linear-gradient(90deg, #ff2d87, #ff6b4a);
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .side-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* MAIN */
+
+        .main {
+            flex: 1;
+            padding: 30px;
+        }
+
+        /* TOPBAR */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            animation: fadeDown 1s ease;
+        }
+
+        .search {
+            width: 60%;
+            position: relative;
+        }
+
+        .search input {
+            width: 100%;
+            height: 58px;
+            border: none;
+            outline: none;
+            border-radius: 18px;
+            padding: 0 20px 0 55px;
+            background: #11111b;
+            color: white;
+            font-size: 15px;
+        }
+
+        .search span {
+            position: absolute;
+            left: 20px;
+            top: 17px;
+            font-size: 20px;
+            opacity: .6;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: #11111b;
+            padding: 10px 16px;
+            border-radius: 18px;
+        }
+
+        .profile img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+        }
+
+        /* HERO */
+
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 60px;
+            border-radius: 35px;
+            background: linear-gradient(135deg, #11111b, #09090f);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, .06);
+            animation: popup 1s ease;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: #ff008844;
+            filter: blur(140px);
+            right: -150px;
+            top: -150px;
+        }
+
+        .hero-text {
+            width: 48%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text h1 {
+            font-size: 78px;
+            line-height: 1;
+            margin-bottom: 25px;
+            font-weight: 800;
+        }
+
+        .hero-text span {
+            color: #ff2d87;
+            text-shadow: 0 0 25px rgba(255, 45, 135, .7);
+        }
+
+        .hero-text p {
+            opacity: .75;
+            line-height: 1.9;
+            margin-bottom: 35px;
+            font-size: 18px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 18px;
+        }
+
+        .hero-btn {
+            padding: 18px 34px;
+            border: none;
+            border-radius: 18px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .primary {
+            background: linear-gradient(90deg, #ff2d87, #ff6b4a);
+            color: white;
+            box-shadow: 0 15px 40px rgba(255, 0, 140, .3);
+        }
+
+        .secondary {
+            background: #161621;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        .hero-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* HERO CARD */
+
+        .hero-card {
+            width: 360px;
+            height: 500px;
+            position: relative;
+            animation: float 5s infinite ease-in-out;
+        }
+
+        .card-back {
+            position: absolute;
+            width: 330px;
+            height: 460px;
+            background: #1b1020;
+            border-radius: 35px;
+            transform: rotate(-8deg);
+            top: 20px;
+            left: 20px;
+        }
+
+        .card-front {
+            position: absolute;
+            width: 360px;
+            height: 500px;
+            background: white;
+            border-radius: 35px;
+            overflow: hidden;
+            transform: rotate(6deg);
+            box-shadow: 0 20px 60px rgba(255, 0, 140, .35);
+            transition: .4s;
+        }
+
+        .card-front:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        .card-front img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 25px;
+            color: black;
+        }
+
+        .match {
+            color: #ff2d87;
+            font-weight: 700;
+            font-size: 24px;
+        }
+
+        .price {
+            margin-top: 15px;
+            font-size: 32px;
+            font-weight: 800;
+            color: #ff2d87;
+        }
+
+        /* PRODUCTS */
+
+        .section {
+            margin-top: 40px;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .product {
+            background: #11111b;
+            border-radius: 24px;
+            overflow: hidden;
+            transition: .3s;
+            position: relative;
+            animation: popup .7s ease;
+        }
+
+        .product:hover {
+            transform: translateY(-10px);
+        }
+
+        .product img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 18px;
+        }
+
+        .product-info h3 {
+            margin-bottom: 8px;
+        }
+
+        .product-info p {
+            color: #ff2d87;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        /* POPUP */
+
+        .popup {
+            position: fixed;
+            inset: 0;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, .75);
+            backdrop-filter: blur(16px);
+            z-index: 999;
+            animation: fade .4s ease;
+        }
+
+        .popup.active {
+            display: flex;
+        }
+
+        .phone {
+            width: 360px;
+            height: 720px;
+            background: black;
+            border-radius: 45px;
+            padding: 14px;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, .08);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, .8);
+            animation: popup .6s ease;
+        }
+
+        .cards {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .card {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 35px;
+            overflow: hidden;
+            transition: .4s;
+            background: #111;
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, .95), transparent 45%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 25px;
+        }
+
+        .overlay h2 {
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .card-price {
+            font-size: 30px;
+            font-weight: 700;
+            color: #ff2d87;
+            margin-bottom: 15px;
+        }
+
+        .tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tags span {
+            background: rgba(255, 255, 255, .15);
+            padding: 7px 12px;
+            border-radius: 14px;
+            font-size: 13px;
+        }
+
+        .swipe-actions {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 20;
+        }
+
+        .action-btn {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+            cursor: pointer;
+            background: #111;
+            border: 1px solid rgba(255, 255, 255, .08);
+            transition: .3s;
+        }
+
+        .action-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .like {
+            background: #ff2d87;
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: #111;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 100;
+        }
+
+        /* MATCH SCREEN */
+
+        .match-popup {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, .92);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 1000;
+            animation: fade .4s ease;
+        }
+
+        .match-popup.active {
+            display: flex;
+        }
+
+        .match-popup h1 {
+            font-size: 70px;
+            color: #ff2d87;
+            margin-bottom: 20px;
+            animation: pulse 1s infinite;
+        }
+
+        .match-popup img {
+            width: 250px;
+            border-radius: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 0 40px rgba(255, 0, 140, .5);
+        }
+
+        .match-popup button {
+            padding: 16px 40px;
+            border: none;
+            border-radius: 18px;
+            background: linear-gradient(90deg, #ff2d87, #ff6b4a);
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* SWIPE */
+
+        .swipe-left {
+            transform: translateX(-500px) rotate(-35deg);
+            opacity: 0;
+        }
+
+        .swipe-right {
+            transform: translateX(500px) rotate(35deg);
+            opacity: 0;
+        }
+
+        /* ANIMATION */
+
+        @keyframes popup {
+            from {
+                opacity: 0;
+                transform: scale(.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        @keyframes pulse {
+            50% {
+                transform: scale(1.08);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="sidebar">
+
+            <div>
+
+                <div class="logo">
+                    <h1>Shop<span>Swipe</span></h1>
+                    <p>Swipe. Match. Shop.</p>
+                </div>
+
+                <div class="menu">
+                    <a href="#">🏠 Home</a>
+                    <a href="#">🔥 Trending</a>
+                    <a href="#">🛍 Fashion</a>
+                    <a href="#">⌚ Watches</a>
+                    <a href="#">💄 Beauty</a>
+                    <a href="#">👜 Luxury</a>
+                    <a href="#">⚙ Settings</a>
+                </div>
+
+                <div class="side-card">
+                    <h3>AI Style Assistant</h3>
+                    <p>Get personalized outfit recommendations powered by AI.</p>
+                    <button class="side-btn">Chat With AI</button>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="main">
+
+            <div class="topbar">
+
+                <div class="search">
+                    <span>🔍</span>
+                    <input type="text" placeholder="Search products...">
+                </div>
+
+                <div class="profile">
+                    <img src="https://i.pravatar.cc/100">
+                    <div>
+                        <h4>Hey, Arjun</h4>
+                        <small style="color:#ffce57;">Gold Member</small>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="hero">
+
+                <div class="hero-text">
+
+                    <h1>
+                        Shopping Just Got
+                        <span>Addictive.</span>
+                    </h1>
+
+                    <p>
+                        Swipe right to like and left to skip. Experience the future of shopping with Tinder-like AI
+                        matching.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <button class="hero-btn primary" id="openBtn">
+                            Start Swiping →
+                        </button>
+
+                        <button class="hero-btn secondary">
+                            How it Works
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="hero-card">
+
+                    <div class="card-back"></div>
+
+                    <div class="card-front">
+
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200">
+
+                        <div class="card-content">
+
+                            <div class="match">
+                                95% Match
+                            </div>
+
+                            <h2>Nike Air Jordan</h2>
+
+                            <div class="price">
+                                ₹12,999
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="section">
+
+                <div class="section-head">
+                    <h2>Top Picks</h2>
+                </div>
+
+                <div class="products">
+
+                    <div class="product">
+                        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=1200">
+                        <div class="product-info">
+                            <h3>Street Hoodie</h3>
+                            <p>₹2,999</p>
+                        </div>
+                    </div>
+
+                    <div class="product">
+                        <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?q=80&w=1200">
+                        <div class="product-info">
+                            <h3>Luxury Watch</h3>
+                            <p>₹6,499</p>
+                        </div>
+                    </div>
+
+                    <div class="product">
+                        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1200">
+                        <div class="product-info">
+                            <h3>Prada Bag</h3>
+                            <p>₹18,999</p>
+                        </div>
+                    </div>
+
+                    <div class="product">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200">
+                        <div class="product-info">
+                            <h3>Nike Sneakers</h3>
+                            <p>₹8,999</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- POPUP -->
+
+    <div class="popup" id="popup">
+
+        <div class="close" id="closeBtn">
+            ✕
+        </div>
+
+        <div class="phone">
+
+            <div class="cards" id="cards"></div>
+
+            <div class="swipe-actions">
+
+                <div class="action-btn" onclick="swipeLeft()">
+                    ✖
+                </div>
+
+                <div class="action-btn like" onclick="swipeRight()">
+                    ❤
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- MATCH -->
+
+        <div class="match-popup" id="matchPopup">
+
+            <h1>It's a Match!</h1>
+
+            <img id="matchImg" src="">
+
+            <button onclick="closeMatch()">
+                Continue Shopping
+            </button>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const popup = document.getElementById("popup");
+
+        document.getElementById("openBtn")
+            .onclick = () => popup.classList.add("active");
+
+        document.getElementById("closeBtn")
+            .onclick = () => popup.classList.remove("active");
+
+        const data = [
+
+            {
+                img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200",
+                title: "Nike Air Jordan",
+                price: "₹12,999",
+                tags: ["Sneakers", "Luxury"]
+            },
+
+            {
+                img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=1200",
+                title: "Street Hoodie",
+                price: "₹2,999",
+                tags: ["Streetwear", "Oversized"]
+            },
+
+            {
+                img: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?q=80&w=1200",
+                title: "Luxury Watch",
+                price: "₹6,499",
+                tags: ["Vintage", "Premium"]
+            },
+
+            {
+                img: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1200",
+                title: "Prada Bag",
+                price: "₹18,999",
+                tags: ["Luxury", "Fashion"]
+            }
+
+        ];
+
+        const cards = document.getElementById("cards");
+
+        function render() {
+
+            cards.innerHTML = "";
+
+            data.forEach((item, index) => {
+
+                const div = document.createElement("div");
+
+                div.className = "card";
+
+                div.style.zIndex = data.length - index;
+
+                div.innerHTML = `
+
+<img src="${item.img}">
+
+<div class="overlay">
+
+<div class="match">
+${95 - index}% Match
+</div>
+
+<h2>${item.title}</h2>
+
+<div class="card-price">
+${item.price}
+</div>
+
+<div class="tags">
+${item.tags.map(t => `<span>${t}</span>`).join("")}
+</div>
+
+</div>
+
+`;
+
+                cards.appendChild(div);
+
+            });
+
+        }
+
+        render();
+
+        function swipeLeft() {
+
+            const card = document.querySelector(".card");
+
+            if (!card) return;
+
+            card.classList.add("swipe-left");
+
+            setTimeout(() => {
+
+                data.shift();
+                render();
+
+            }, 300);
+
+        }
+
+        function swipeRight() {
+
+            const card = document.querySelector(".card");
+
+            if (!card) return;
+
+            document.getElementById("matchPopup")
+                .classList.add("active");
+
+            document.getElementById("matchImg")
+                .src = data[0].img;
+
+            card.classList.add("swipe-right");
+
+            setTimeout(() => {
+
+                data.shift();
+                render();
+
+            }, 300);
+
+        }
+
+        function closeMatch() {
+
+            document.getElementById("matchPopup")
+                .classList.remove("active");
+
+        }
+
+    </script>
+
+</body>
+
+</html>
+<!--  -->
